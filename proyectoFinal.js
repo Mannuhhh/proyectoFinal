@@ -153,9 +153,34 @@ const elegirPreguntas = (preguntas, cantidad) => {
   return copia.slice(0, cantidad);
 };
 
-// RESPUESTAS SIMULADAS DEL JUGADOR 
-// Índices simulados elegidos por el usuario (del 0 al 3) para una partida de 5 preguntas
-const respuestasJugador = [0, 1, 2, 3, 1];
+// Solicita y valida la opción del jugador mediante prompt
+const pedirRespuestaUsuario = (pregunta, numeroRonda) => {
+  const textoAlternativas =
+    `Ronda ${numeroRonda} (${pregunta.categoria} - ${pregunta.dificultad})\n` +
+    `${pregunta.enunciado}\n\n` +
+    `1) ${pregunta.alternativas[0]}\n` +
+    `2) ${pregunta.alternativas[1]}\n` +
+    `3) ${pregunta.alternativas[2]}\n` +
+    `4) ${pregunta.alternativas[3]}\n\n` +
+    `Ingresa el número de tu alternativa (1-4):`;
+
+  while (true) {
+    const entrada = prompt(textoAlternativas);
+
+    if (entrada === null) {
+      alert("Cancelaste la pregunta. Se seleccionará la alternativa 1 por defecto.");
+      return 0;
+    }
+
+    const opcion = Number(entrada);
+
+    if (entrada !== "" && Number.isInteger(opcion) && opcion >= 1 && opcion <= 4) {
+      return opcion - 1;
+    }
+
+    alert("Por favor, ingresa un número entero válido del 1 al 4.");
+  }
+};
 
 // Seleccionamos 5 preguntas al azar para la partida actual
 const partidaActual = elegirPreguntas(bancoPreguntas, 5);
@@ -173,7 +198,7 @@ console.log("========================================\n");
 // Recorremos cada pregunta de la partida usando un bucle for
 for (let i = 0; i < partidaActual.length; i++) {
   const pregunta = partidaActual[i];
-  const respuestaUsuario = respuestasJugador[i];
+  const respuestaUsuario = pedirRespuestaUsuario(pregunta, i + 1);
   const acerto = esCorrecta(pregunta, respuestaUsuario);
 
   // Calculamos los puntos de esta ronda
@@ -211,7 +236,7 @@ for (let i = 0; i < partidaActual.length; i++) {
   console.log("----------------------------------------");
 }
 
-// 8. ESTADÍSTICAS FINALES
+// Resumen estadístico de la partida
 const totalPreguntas = partidaActual.length;
 let porcentajeAcierto = 0;
 
@@ -230,7 +255,7 @@ for (const categoria in erroresPorCategoria) {
   }
 }
 
-// 9. CLASIFICACIÓN DEL JUGADOR
+// Nivel de desempeño del jugador
 let clasificacion = "";
 
 if (porcentajeAcierto < 40) {
