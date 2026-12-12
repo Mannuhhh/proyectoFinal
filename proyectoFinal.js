@@ -186,14 +186,15 @@ const pedirRespuestaUsuario = (pregunta, numeroRonda) => {
 const partidaActual = elegirPreguntas(bancoPreguntas, 5);
 
 let puntajeAcumulado = 0;
-// ESTADÍSTICAS FINALES DE LA PARTIDA
 let cantidadAciertos = 0;
 let cantidadErrores = 0;
 let erroresPorCategoria = {};
 
-console.log("========================================");
-console.log("     ¡COMIENZA LA PARTIDA DE TRIVIA!    ");
-console.log("========================================\n");
+alert(
+  "¡Bienvenido a la Trivia!\n" +
+  "Responderás 5 preguntas al azar.\n" +
+  "Puntaje por dificultad: Fácil (10), Media (20), Difícil (30)."
+);
 
 // Recorremos cada pregunta de la partida usando un bucle for
 for (let i = 0; i < partidaActual.length; i++) {
@@ -205,35 +206,32 @@ for (let i = 0; i < partidaActual.length; i++) {
   const puntosObtenidos = calcularPuntaje(pregunta, acerto);
   puntajeAcumulado += puntosObtenidos;
 
-  // Imprimimos la información de la ronda en consola
-  console.log(`Ronda ${i + 1} | Categoría: ${pregunta.categoria} | Dificultad: ${pregunta.dificultad}`);
-  console.log(`Enunciado: ${pregunta.enunciado}`);
-  console.log(`  1) ${pregunta.alternativas[0]}`);
-  console.log(`  2) ${pregunta.alternativas[1]}`);
-  console.log(`  3) ${pregunta.alternativas[2]}`);
-  console.log(`  4) ${pregunta.alternativas[3]}`);
-  
-  console.log(`-> Respuesta del jugador: ${pregunta.alternativas[respuestaUsuario]}`);
-
-  if (acerto) { 
-    console.log(`Resultado: ¡Acertaste! (+${puntosObtenidos} puntos)`);
+  if (acerto) {
     cantidadAciertos += 1;
-  } else {
-    console.log(`Resultado: Fallaste.`);
-    console.log(`La respuesta correcta era: ${pregunta.alternativas[pregunta.indiceCorrecto]}`);
+
+    alert(
+      `Ronda ${i + 1}: ¡Acertaste!\n` +
+      `Ganaste +${puntosObtenidos} puntos.\n` +
+      `Puntaje acumulado: ${puntajeAcumulado}`
+    );
     
+  } else {
     cantidadErrores += 1;
+    const respuestaCorrectaTexto = pregunta.alternativas[pregunta.indiceCorrecto];
 
     // Contamos el error en la categoría de la pregunta
     if (erroresPorCategoria[pregunta.categoria] === undefined) {
       erroresPorCategoria[pregunta.categoria] = 0;
     }
-
     erroresPorCategoria[pregunta.categoria] += 1;
+
+    alert(
+      `Ronda ${i + 1}: Fallaste.\n` +
+      `La respuesta correcta era: ${respuestaCorrectaTexto}\n` +
+      `Puntaje acumulado: ${puntajeAcumulado}`
+    );
   }
 
-  console.log(`Puntaje acumulado: ${puntajeAcumulado}`);
-  console.log("----------------------------------------");
 }
 
 // Resumen estadístico de la partida
@@ -266,14 +264,13 @@ if (porcentajeAcierto < 40) {
   clasificacion = "Experto";
 }
 
-// Mostramos todo en consola
-console.log("\n========================================");
-console.log("          ESTADÍSTICAS FINALES          ");
-console.log("========================================");
-console.log(`Aciertos: ${cantidadAciertos}`);
-console.log(`Errores: ${cantidadErrores}`);
-console.log(`Porcentaje de acierto: ${porcentajeAcierto.toFixed(1)}%`);
-console.log(`Puntaje total: ${puntajeAcumulado}`);
-console.log(`Categoría en la que más falló: ${categoriaMasFallada}`);
-console.log(`Clasificación del jugador: ${clasificacion}`);
-console.log("========================================");
+// Mostramos el cierre final en pantalla con alert
+alert(
+  `=== ESTADÍSTICAS FINALES ===\n\n` +
+  `Aciertos: ${cantidadAciertos}\n` +
+  `Errores: ${cantidadErrores}\n` +
+  `Porcentaje de acierto: ${porcentajeAcierto.toFixed(1)}%\n` +
+  `Puntaje total: ${puntajeAcumulado}\n` +
+  `Categoría con más fallos: ${categoriaMasFallada}\n` +
+  `Clasificación: ${clasificacion}`
+);
